@@ -18,7 +18,7 @@ export function AidbsChallengeIllustration({ kind, src, alt }: { kind: Challenge
       figure.destroy()
       if (root.current) delete root.current.dataset.enhanced
     }
-  }, [kind])
+  }, [kind, mountChallengeFigure])
 
   function movePointer(event: PointerEvent<HTMLDivElement>) {
     pointerInside.current = true
@@ -32,7 +32,7 @@ export function AidbsChallengeIllustration({ kind, src, alt }: { kind: Challenge
   }
 
   return <div ref={root} className="aidbs-challenge-illustration" role="img" tabIndex={0}
-    aria-label={`${alt}。移入鼠标查看交互，方向键切换，Escape 恢复。`}
+    aria-label={`${alt}。悬停或用方向键体验，按 Escape 复位。`}
     onPointerEnter={movePointer}
     onPointerMove={movePointer}
     onPointerDown={movePointer}
@@ -53,13 +53,14 @@ export function AidbsChallengeIllustration({ kind, src, alt }: { kind: Challenge
         selected.current = -1; handle.current?.select(-1)
       } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '].includes(event.key)) {
         event.preventDefault()
-        const count = kind === 'silos' ? 3 : 1
+        const count = handle.current?.count
+        if (!count) return
         const direction = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1
         selected.current = (selected.current + direction + count) % count
         handle.current?.select(selected.current)
       }
     }}>
-    <img className="aidbs-challenge-fallback" src={src} alt="" aria-hidden="true" width={1200} height={900} />
+    <img className="aidbs-challenge-fallback" src={src} alt="" aria-hidden="true" width={1360} height={800} />
     <div ref={stage} className="aidbs-challenge-stage" aria-hidden="true" />
   </div>
 }

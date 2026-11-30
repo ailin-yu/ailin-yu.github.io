@@ -85,6 +85,7 @@
   --case-copyright: #000000;
   --glass-highlight: #FFFFFF;
   --case-strategy-surface: var(--case-placeholder);
+  --case-chart-lavender: #D0BFFF;
   --case-strategy-highlight: var(--case-foreground);
   --case-strategy-edge: var(--case-faint);
   --case-code-background: var(--gray-12);

@@ -33,7 +33,7 @@ function mount({stage,svg,read},value){
     active=best;gap.t=clamp(22+(x-100)/200*reach,22,43);read.textContent=['evidence','process','result'][best];B.wake();
   }
   read.textContent='rest';bag.add(pointer(stage,{move:target,leave:()=>target(null)}));
-  bag.add(()=>svg.replaceChildren());return {set:v=>{reach=v;},destroy:bag.dispose};
+  bag.add(()=>svg.replaceChildren());return {select:index=>target(index<0?null:[250,rests[2-index][1]]),set:v=>{reach=v;},destroy:bag.dispose};
 }
 
 export { mount };

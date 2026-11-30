@@ -181,6 +181,7 @@
     "caseCopyright": "#000000",
     "glassHighlight": "#FFFFFF",
     "caseStrategySurface": "{roles.casePlaceholder}",
+    "caseChartLavender": "#D0BFFF",
     "caseStrategyHighlight": "{roles.caseForeground}",
     "caseStrategyEdge": "{roles.caseFaint}",
     "caseCodeBackground": "{coolGray.12}",

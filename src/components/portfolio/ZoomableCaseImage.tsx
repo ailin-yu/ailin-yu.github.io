@@ -7,11 +7,13 @@ import { useImageGestures } from './useImageGestures'
 import { ExpandedVideoControls } from './ExpandedVideoControls'
 import '@/styles/case-image-viewer.css'
 
-type ImageProps = { src: string; alt: string; width?: number; height?: number; eager?: boolean; imageClassName?: string; fullResolution?: boolean }
+type ImageProps = { src: string; alt: string; width?: number; height?: number; cropBottom?: number; eager?: boolean; imageClassName?: string; fullResolution?: boolean }
 type ZoomOrigin = { x: number; y: number; width: number; height: number; preview?: string }
 
+const topAlignedCrop: CSSProperties = { objectFit: 'cover', objectPosition: 'center top' }
+
 /** The media itself expands, with no dialog surface, toolbar or corner icon. */
-function ExpandedImage({ src, alt, width, height, origin, trigger, onClose }: ImageProps & { origin: ZoomOrigin; trigger: HTMLButtonElement; onClose: () => void }) {
+function ExpandedImage({ src, alt, width, height, cropBottom, origin, trigger, onClose }: ImageProps & { origin: ZoomOrigin; trigger: HTMLButtonElement; onClose: () => void }) {
   const root = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [visible, setVisible] = useState(false)
@@ -90,7 +92,7 @@ function ExpandedImage({ src, alt, width, height, origin, trigger, onClose }: Im
     <button type="button" className="case-image-zoom-dismiss" aria-label="缩小图片" onClick={dismiss} />
     <div className="case-image-zoom-media" style={style}>
       <div className="case-image-zoom-content" data-zoomed={gestures.transform.scale > 1} style={{ transform: `translate(${gestures.transform.x}px,${gestures.transform.y}px) scale(${gestures.transform.scale})` }}>
-        {src.endsWith('.mp4') ? <LoopVideo src={src} alt={alt} width={width} height={height} videoRef={videoRef} /> : <ProgressiveImage src={src} alt={alt} width={width} height={height} eager fullResolution previewSrc={origin.preview} draggable={false} />}
+        {src.endsWith('.mp4') ? <LoopVideo src={src} alt={alt} width={width} height={height} videoRef={videoRef} /> : <ProgressiveImage src={src} alt={alt} width={width} height={height} style={cropBottom ? topAlignedCrop : undefined} eager fullResolution previewSrc={origin.preview} draggable={false} />}
         {src.endsWith('.mp4') && <div className="case-image-gesture-surface" aria-hidden="true" />}
       </div>
     </div>
@@ -103,6 +105,10 @@ export function ZoomableCaseImage(props: ImageProps) {
   const [origin, setOrigin] = useState<ZoomOrigin | null>(null)
   const close = useCallback(() => setOrigin(null), [])
   const asset = imageAsset(props.src)
+  const width = props.width || asset?.width
+  const fullHeight = props.height || asset?.height
+  const height = fullHeight ? fullHeight - (props.cropBottom ?? 0) : undefined
+  const imageStyle = props.cropBottom && width && height ? { ...topAlignedCrop, aspectRatio: `${width} / ${height}` } : undefined
   return <>
     <button ref={trigger} type="button" className="case-image-trigger" aria-label={`放大查看：${props.alt}`} aria-expanded={!!origin} onClick={() => {
       const element = trigger.current
@@ -111,8 +117,8 @@ export function ZoomableCaseImage(props: ImageProps) {
       const image = element.querySelector('img')
       setOrigin({ x: box.left, y: box.top, width: box.width, height: box.height, preview: image?.currentSrc })
     }}>
-      {props.src.endsWith('.mp4') ? <LoopVideo {...props} className={props.imageClassName} /> : <ProgressiveImage src={props.src} alt={props.alt} width={props.width} height={props.height} className={props.imageClassName} eager={props.eager} fullResolution={props.fullResolution} />}
+      {props.src.endsWith('.mp4') ? <LoopVideo {...props} className={props.imageClassName} /> : <ProgressiveImage src={props.src} alt={props.alt} width={width} height={height} style={imageStyle} className={props.imageClassName} eager={props.eager} fullResolution={props.fullResolution} />}
     </button>
-    {origin && trigger.current && <ExpandedImage {...props} width={props.width || asset?.width} height={props.height || asset?.height} origin={origin} trigger={trigger.current} onClose={close} />}
+    {origin && trigger.current && <ExpandedImage {...props} width={width} height={height} origin={origin} trigger={trigger.current} onClose={close} />}
   </>
 }

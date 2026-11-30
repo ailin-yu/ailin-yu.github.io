@@ -51,7 +51,7 @@ function mount({stage,svg,read},value){
   const centres=items.map((_,i)=>P(40,i*20-8,55));
   bag.add(pointer(stage,{move:([x,y])=>{if(x<70||x>335||y<45||y>260)return select(-1);
     let best=0;centres.forEach((p,i)=>{if(Math.hypot(x-p[0],y-p[1])<Math.hypot(x-centres[best][0],y-centres[best][1]))best=i;});select(best);},leave:()=>select(-1)}));
-  bag.add(()=>svg.replaceChildren());return {set:v=>{stagger=v;},destroy:bag.dispose};
+  bag.add(()=>svg.replaceChildren());return {select,set:v=>{stagger=v;},destroy:bag.dispose};
 }
 
 export { mount };

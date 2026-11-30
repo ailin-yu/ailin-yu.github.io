@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { AidbsChallengeIllustration } from '@/components/portfolio/AidbsChallengeIllustration'
 import { useReducedMotion } from 'motion/react'
@@ -9,15 +9,15 @@ import { ZoomableCaseImage } from '@/components/portfolio/ZoomableCaseImage'
 import { useTheme } from '@/components/portfolio/ThemeProvider'
 import { MediaSlot, SectionTitle, DesignTitle, BulletTitle, ProjectVideo } from '@/components/portfolio/ProjectCaseMedia'
 import { caseSectionId, getProjectCase, type CaseMedia } from '@/content/cases'
-import type { CaseChapter } from '@/content/cases/types'
+import type { CaseChapter, CaseHighlight } from '@/content/cases/types'
 
 function CaseFigure({ media, hero = false }: { media: CaseMedia; hero?: boolean }) {
   const { theme } = useTheme()
   const reducedMotion = useReducedMotion()
   const src = reducedMotion && media.reducedMotionSrc ? media.reducedMotionSrc : theme === 'dark' && media.darkSrc ? media.darkSrc : media.src
-  if (media.interactive) return <figure className="project-figure"><AidbsChallengeIllustration kind={media.interactive === 'aidbs-silos' ? 'silos' : 'gap'} src={src} alt={media.alt} />{media.caption && <figcaption>{media.caption}</figcaption>}</figure>
+  if (media.interactive) return <figure className="project-figure"><AidbsChallengeIllustration kind={media.interactive} src={src} alt={media.alt} />{media.caption && <figcaption>{media.caption}</figcaption>}</figure>
   if (hero && media.kind === 'video') return <ProjectVideo src={media.src} poster={media.poster} label={media.alt} />
-  const visual = media.kind === 'video' ? <video controls muted playsInline preload="none" src={media.src} poster={media.poster} width={media.width} height={media.height} aria-label={media.alt} /> : <ZoomableCaseImage src={src} alt={media.alt} width={media.width} height={media.height} eager={hero} fullResolution={media.layout === 'wide-diagram'} />
+  const visual = media.kind === 'video' ? <video controls muted playsInline preload="none" src={media.src} poster={media.poster} width={media.width} height={media.height} aria-label={media.alt} /> : <ZoomableCaseImage src={src} alt={media.alt} width={media.width} height={media.height} cropBottom={media.cropBottom} eager={hero} fullResolution={media.layout === 'wide-diagram'} />
   return <figure className={hero ? `da-hero-video project-hero-image${media.backgroundSrc ? ' project-hero-framed' : ''}` : 'project-figure'} style={hero && media.backgroundSrc ? { backgroundImage: `url("${media.backgroundSrc}")` } : undefined} data-project-entry-target={hero || undefined}>
     {media.layout === 'wide-diagram' ? <div className="project-diagram-scroll" tabIndex={0} role="region" aria-label="用户旅程图，可左右滚动查看">{visual}</div> : visual}
     {media.layout === 'wide-diagram' ? <figcaption className="project-diagram-caption">
@@ -27,16 +27,100 @@ function CaseFigure({ media, hero = false }: { media: CaseMedia; hero?: boolean 
   </figure>
 }
 
+type DonutShare = 'intent' | 'other'
+
+function donutShareAt(button: HTMLButtonElement, clientX: number, clientY: number, percentage: number): DonutShare | null {
+  const { left, top, width, height } = button.getBoundingClientRect()
+  const x = (clientX - left) / width - 0.5
+  const y = (clientY - top) / height - 0.5
+  const radius = Math.hypot(x, y)
+  if (radius < 0.30 || radius > 0.5) return null
+  // SVG arcs start at twelve o’clock and run clockwise.
+  const turn = (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1
+  return turn * 100 < percentage ? 'intent' : 'other'
+}
+
+function ResearchFinding({ finding }: { finding: NonNullable<CaseHighlight['finding']> }) {
+  const [activeShare, setActiveShare] = useState<DonutShare | null>(null)
+  const intent = finding.percentage
+  const other = 100 - intent
+  const showsOther = activeShare === 'other'
+  const { label, detail } = showsOther ? finding.remainder : finding
+  const value = showsOther ? other : intent
+  return <figure id={finding.id} className="project-research-finding" aria-label="用户意图与 Agent 回应对照">
+    <div className="research-conclusion">
+      <button type="button" className="research-donut" data-share={activeShare}
+        aria-label={`${label}，${value}%。切换查看另一部分`}
+        onPointerMove={event => {
+          if (event.pointerType !== 'touch') setActiveShare(donutShareAt(event.currentTarget, event.clientX, event.clientY, intent) ?? 'intent')
+        }}
+        onPointerLeave={event => { if (event.pointerType !== 'touch') setActiveShare(null) }}
+        onClick={event => {
+          const share = event.detail > 0 ? donutShareAt(event.currentTarget, event.clientX, event.clientY, intent) : null
+          setActiveShare(share ?? (showsOther ? 'intent' : 'other'))
+        }}
+        onKeyDown={event => { if (event.key === 'Escape') setActiveShare(null) }}
+        onBlur={() => setActiveShare(null)}>
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g transform="rotate(-90 50 50)">
+            <circle className="research-donut-share" cx="50" cy="50" r="39" pathLength="100"
+              strokeDasharray={`${intent} ${other}`} />
+            <circle className="research-donut-track" cx="50" cy="50" r="39" pathLength="100"
+              strokeDasharray={`${other} ${intent}`} strokeDashoffset={-intent} />
+          </g>
+        </svg>
+        <strong aria-hidden="true">{value}<small>%</small></strong>
+      </button>
+      <div>
+        <p>{label}</p>
+        <p className="research-implication">{detail}</p>
+      </div>
+    </div>
+    <div className="research-exchanges">
+      {finding.exchanges.map(example => <section className="research-exchange" id={example.id} aria-label={example.label} key={example.id}>
+        <p className="research-request"><span className="sr-only">用户请求：</span>{example.request}</p>
+        <p className="research-reply"><span lang="en">Agent</span>{example.reply}</p>
+      </section>)}
+    </div>
+  </figure>
+}
+
+function ChapterItem({ item, number, nested = false, paragraphConnector }: { item: CaseHighlight; number?: string; nested?: boolean; paragraphConnector?: boolean }) {
+  return <section className={nested ? 'project-design-subsection' : 'project-insight'} id={item.id}>
+    {!item.hideTitle && (number ? <DesignTitle number={number}>{item.title}</DesignTitle> : nested ? <BulletTitle>{item.title}</BulletTitle> : <h3 className="project-insight-title">{item.title}</h3>)}
+    <div className="da-design-copy">{item.paragraphs.map((copy, paragraphIndex) => <Fragment key={copy}>{paragraphConnector && paragraphIndex > 0 && <ArrowDown className="project-copy-connector" aria-hidden="true" />}<p>{copy}</p></Fragment>)}</div>
+    {item.finding && <ResearchFinding finding={item.finding} />}
+    {item.diagram === 'design-delivery' && <figure className="design-delivery-figure">
+      <svg viewBox="0 0 440 158" role="img" aria-label="产品仓库从主干分出 design/demo，通过 Vibe Coding 实现交互，部署到预发环境进行设计评审，提交前端 CR，通过后合并主干。">
+        <g fill="none" strokeWidth="2">
+          <path d="M24 44H415" stroke="var(--case-faint)" />
+          <path d="M28 44C49 44 41 86 64 86H361C388 86 378 44 410 44" stroke="var(--brand-6)" />
+        </g>
+        <g fill="var(--case-foreground)"><circle cx="28" cy="44" r="4"/><circle cx="410" cy="44" r="5"/></g>
+        <g fill="var(--case-placeholder)" stroke="var(--brand-6)" strokeWidth="2.5">
+          <circle cx="77" cy="86" r="5"/><circle cx="208" cy="86" r="5"/><circle cx="338" cy="86" r="5"/>
+        </g>
+        <g className="delivery-trunk"><text x="20" y="26">产品主干</text><text x="418" y="26" textAnchor="end">合并主干</text></g>
+        <g textAnchor="middle">
+          <text x="77" y="116">design/demo</text><text x="208" y="116">部署预发环境</text><text x="338" y="116">前端 CR</text>
+          <g className="delivery-details"><text x="77" y="138">Vibe Coding</text><text x="208" y="138">设计评审</text><text x="338" y="138">代码审查</text></g>
+        </g>
+      </svg>
+    </figure>}
+    {!!item.media?.length && <div className={`project-media-stack${item.columns ? ' project-media-columns' : ''}`}>{item.media.map(media => <CaseFigure key={media.src} media={media} />)}</div>}
+    {item.mediaPlaceholder && <div className="project-media-stack"><MediaSlot name={item.mediaPlaceholder} /></div>}
+    {item.links && <ProjectLinks links={item.links} />}
+    {item.note && <p className="project-chapter-note">{item.note}</p>}
+    {item.subsections?.map(child => <ChapterItem key={child.id} item={child} nested />)}
+  </section>
+}
+
 function ProjectChapter({ chapter }: { chapter: CaseChapter }) {
   return <section className="project-chapter" id={chapter.id} aria-label={chapter.label}>
     <SectionTitle>{chapter.english}</SectionTitle>
     {!!chapter.paragraphs?.length && <div className="da-design-copy">{chapter.paragraphs.map(copy => <p key={copy}>{copy}</p>)}</div>}
     {!!chapter.media?.length && <div className="project-media-stack">{chapter.media.map(media => <CaseFigure key={media.src} media={media} />)}</div>}
-    {!!chapter.items?.length && <div className={chapter.layout === 'columns' ? 'project-chapter-items project-chapter-items-columns' : 'project-chapter-items'}>{chapter.items.map((item, index) => <section className="project-insight" id={item.id} key={item.id}>
-      {chapter.numbered ? <DesignTitle number={String(index + 1).padStart(2, '0')}>{item.title}</DesignTitle> : <h3 className="project-insight-title">{item.title}</h3>}
-      <div className="da-design-copy">{item.paragraphs.map((copy, paragraphIndex) => <Fragment key={copy}>{chapter.paragraphConnector && paragraphIndex > 0 && <ArrowDown className="project-copy-connector" aria-hidden="true" />}<p>{copy}</p></Fragment>)}</div>
-      {!!item.media?.length && <div className={`project-media-stack${item.columns ? ' project-media-columns' : ''}`}>{item.media.map(media => <CaseFigure key={media.src} media={media} />)}</div>}
-    </section>)}</div>}
+    {!!chapter.items?.length && <div className={chapter.layout === 'columns' ? 'project-chapter-items project-chapter-items-columns' : 'project-chapter-items'}>{chapter.items.map((item, index) => <ChapterItem key={item.id} item={item} number={chapter.numbered ? String(index + 1).padStart(2, '0') : undefined} paragraphConnector={chapter.paragraphConnector} />)}</div>}
     {chapter.note && <p className="project-chapter-note">{chapter.note}</p>}
   </section>
 }

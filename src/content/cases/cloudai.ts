@@ -7,14 +7,14 @@ export const cloudaiCase: ProjectCase = {
   overview: [
     'Agent 可以生成页面和代码，但真实产品的信息层级、组件用法与交互边界仍需要设计判断。CloudAI Design 将这些经验沉淀为可调用的设计能力。',
     '研发生产时，Agent 根据需求调用设计规则、组件和模板，生成设计规格与页面代码；Agent 产品运行时，通过 CloudAI 提供的 GenUI 能力，根据当前任务和业务结果组织界面。',
-    '作为项目核心成员，我与团队从 Data Agent、AIDBS 的实践中提炼设计声明与体验范式，并建设支撑 GenUI 的组件、模板及渲染规则。',
+    '作为项目核心成员，与团队从 Data Agent、AIDBS 的实践中提炼设计声明与体验范式，并建设支撑 GenUI 的组件、模板及渲染规则。',
   ],
   credits: [{ label: '作者', names: ['Yan Zhu', 'Ailin Yu'] }],
   highlights: { label: '设计与实践', english: 'Design & Practice', items: [
     {
       id: 'cloudai-rules', title: '让设计能力进入开发过程', outlineLabel: '设计能力工程化', paragraphs: [
-        '我们按设计的不同阶段拆解知识与资产，整理成 Agent 可以读取和使用的声明文件。',
-        '再通过 Skill 编排，将这些声明接入从需求到代码的不同环节，让 Agent 按需调用相应的设计规则与资产。我们把这个过程称为 Design I/O。',
+        '按设计阶段拆解知识与资产，再整理成 Agent 可以读取和使用的声明文件。',
+        '再通过 Skill 编排，将这些声明接入从需求到代码的不同环节，让 Agent 按需调用相应的设计规则与资产。这一过程称为 Design I/O。',
       ], media: [
         { src: '/cases/cloudai/design-io.png', alt: 'Design I/O：Agent 从产品需求生成 Design Spec 与代码，在相应环节调用设计规则、组件与模板，并注入 design token', width: 2374, height: 1844, caption: 'Design I/O · 在生成的不同环节提供相应的设计知识。' },
       ], subsections: [
@@ -45,7 +45,7 @@ export const cloudaiCase: ProjectCase = {
         {
           id: 'cloudai-genui-assets', title: '构建 GenUI 设计资产', paragraphs: [
             '社区已有 json-render、A2UI、OpenUI 等 GenUI 开源方案，可结合 shadcn 等组件库生成交互界面。云场景还需要表达业务含义与任务关系：例如在实例诊断中，结论需要有指标和趋势支撑，操作建议需要同时说明影响与确认方式。',
-            '这些关系需要进入可复用的设计资产。我们在通用组件之上扩展云业务组件，将相互关联的信息与操作沉淀为具有业务语义的 Block；再通过 GenUI Template 示范典型信息结构，配合使用规则，指导 Agent 选择与组合组件。',
+            '这些关系需要进入可复用的设计资产。在通用组件之上扩展云业务组件，将相互关联的信息与操作沉淀为具有业务语义的 Block；再通过 GenUI Template 示范典型信息结构，配合使用规则，指导 Agent 选择与组合组件。',
           ], media: [
             { src: '/cases/cloudai/genui-assets.webp', alt: 'GenUI 共享设计资产：组件注册为 Catalog，包含基础组件、业务组件与 Block，并以 Template 提供任务结构', width: 3200, height: 1644, caption: 'GenUI 设计资产的构成' },
           ],

@@ -7,7 +7,7 @@ export const researchCase: ProjectCase = {
   hero: null,
   overview: [
     'Agent 需要展示什么过程、展示到什么程度？这项研究按规划、执行与总结梳理信息组件，并依据重要性建立透明度分层框架。',
-    '作为第一作者，我与团队从研究中提出可调节、任务驱动的透明度策略，并将这些洞察带入 Data Agent 等产品的分析体验。',
+    '作为第一作者，与团队从研究中提出可调节、任务驱动的透明度策略，并将这些洞察带入 Data Agent 等产品的分析体验。',
   ],
   chapters: [
     { id: 'research-contributions', label: '研究贡献', english: 'Contributions', numbered: true, items: [

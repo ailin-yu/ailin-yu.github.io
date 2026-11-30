@@ -18,7 +18,11 @@ const DataAgentCasePage = lazy(caseModules['data-agent'])
 const ProjectCasePage = lazy(caseModules['template'])
 
 function CaseArrival({ children, hash }: { children: ReactNode; hash: string }) {
-  useLayoutEffect(() => { finishProjectEntry(hash) }, [hash])
+  useLayoutEffect(() => {
+    finishProjectEntry(hash)
+    const sectionId = hash.split('#')[2]
+    if (sectionId) document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' })
+  }, [hash])
   useEffect(() => {
     document.getElementById('main-content')?.focus({ preventScroll: true })
   }, [])
@@ -50,7 +54,7 @@ export default function App() {
     history.pushState(history.state, '', nextHash)
     startNavigation(() => setHash(nextHash))
   }
-  const requestedSlug = hash.startsWith('#/projects/') ? hash.slice('#/projects/'.length) : null
+  const requestedSlug = hash.startsWith('#/projects/') ? hash.slice('#/projects/'.length).split('#')[0] : null
   const slug = requestedSlug === 'aidbs' ? 'ai-database' : requestedSlug
   const sharedCase = slug ? getProjectCase(slug) : undefined
   const project = portfolioItems.find(p => p.slug === slug)
@@ -108,7 +112,9 @@ export default function App() {
   useEffect(() => {
     document.title = sharedCase || project ? `${(sharedCase || project)!.title} · 余艾琳` : '余艾琳 Ailin Yu · AI Product Builder'
     const frame = requestAnimationFrame(() => {
-      if (project || slug) window.scrollTo({ top: 0, behavior: 'auto' })
+      if (project || slug) {
+        if (!hash.split('#')[2]) window.scrollTo({ top: 0, behavior: 'auto' })
+      }
       else if (finishProjectReturn(hash)) sessionStorage.removeItem('portfolio-home-return')
       else if (previousProject.current && sessionStorage.getItem('portfolio-home-return') && !['#practice', '#experience', '#contact'].includes(hash)) {
         window.scrollTo({ top: Number(sessionStorage.getItem('portfolio-home-scroll') || 0), behavior: 'auto' })

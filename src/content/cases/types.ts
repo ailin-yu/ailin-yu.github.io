@@ -1,3 +1,5 @@
+import type { ChallengeKind } from '../../lib/aidbs-challenges'
+
 export type CaseMedia = {
   src: string
   backgroundSrc?: string
@@ -6,21 +8,35 @@ export type CaseMedia = {
   alt: string
   width?: number
   height?: number
+  cropBottom?: number
   kind?: 'image' | 'video'
   poster?: string
   caption?: string
   layout?: 'wide-diagram'
-  interactive?: 'aidbs-silos' | 'aidbs-gap'
+  interactive?: ChallengeKind
 }
 export type CaseHighlight = {
   id: string
   title: string
+  hideTitle?: boolean
   outlineLabel?: string
   credit?: string
   paragraphs: string[]
   media?: CaseMedia[]
+  mediaPlaceholder?: string
+  diagram?: 'design-delivery'
+  links?: ProjectCase['links']
   columns?: boolean
   comparisonNotes?: { title: string; copy: string }[]
+  note?: string
+  finding?: {
+    id: string
+    percentage: number
+    label: string
+    detail: string
+    remainder: { label: string; detail: string }
+    exchanges: { id: string; label: string; request: string; reply: string }[]
+  }
   subsections?: CaseHighlight[]
 }
 export type CaseOutlineItem = { id: string; label: string; english?: string; children?: CaseOutlineItem[] }
