@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+<title id="title">接入 CloudAI 设计工程的代码仓库示例</title><desc id="description">根据用户提供的真实仓库示例，展示 CloudAI 在项目规则、Skill、规格、组件、样式与工程配置中的作用。</desc>
+<style>text{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Noto Sans Mono CJK SC',monospace;font-size:18px;font-weight:400;fill:#374151;white-space:pre}.note{fill:#6B7280}.tree{fill:#DCE0E9}</style>
+<rect width="1440" height="900" rx="20" fill="#F3F4F6"/>
+<text x="64" y="56" xml:space="preserve"><tspan class="tree"></tspan>das-agent/</text>
+<text x="64" y="84" xml:space="preserve"><tspan class="tree">├── </tspan>AGENTS.md</text>
+<text x="740" y="84" class="note"># 项目级设计规则与 Skill 路由</text>
+<text x="64" y="128" xml:space="preserve"><tspan class="tree">├── </tspan>.agents/skills/</text>
+<text x="740" y="128" class="note"># Agent 按需调用的设计知识与工作流程</text>
+<text x="64" y="156" xml:space="preserve"><tspan class="tree">│   ├── </tspan>cloudai-design-system/</text>
+<text x="740" y="156" class="note"># 设计系统</text>
+<text x="64" y="184" xml:space="preserve"><tspan class="tree">│   │   └── </tspan>reference/</text>
+<text x="740" y="184" class="note"># 布局、层级、状态、颜色、动效、token</text>
+<text x="64" y="212" xml:space="preserve"><tspan class="tree">│   ├── </tspan>cloudai-components/</text>
+<text x="740" y="212" class="note"># 组件目录、API、安装和使用说明</text>
+<text x="64" y="240" xml:space="preserve"><tspan class="tree">│   ├── </tspan>cloudai-page-templates/</text>
+<text x="740" y="240" class="note"># 页面骨架、示例代码和素材</text>
+<text x="64" y="268" xml:space="preserve"><tspan class="tree">│   ├── </tspan>cloudai-design-spec-generator/</text>
+<text x="740" y="268" class="note"># 生成项目的 UI 设计规格</text>
+<text x="64" y="296" xml:space="preserve"><tspan class="tree">│   │   └── </tspan>assets/design-spec-template.md</text>
+<text x="740" y="296" class="note"># 设计规格模板</text>
+<text x="64" y="324" xml:space="preserve"><tspan class="tree">│   └── </tspan>cloudai-design-review/</text>
+<text x="740" y="324" class="note"># 实现后的设计走查</text>
+<text x="64" y="368" xml:space="preserve"><tspan class="tree">├── </tspan>components.json</text>
+<text x="740" y="368" class="note"># shadcn 配置与 CloudAI registry</text>
+<text x="64" y="396" xml:space="preserve"><tspan class="tree">├── </tspan>tailwind.config.js</text>
+<text x="740" y="396" class="note"># 设计系统插件、前缀、主题及项目扩展</text>
+<text x="64" y="424" xml:space="preserve"><tspan class="tree">├── </tspan>src/</text>
+<text x="64" y="452" xml:space="preserve"><tspan class="tree">│   ├── </tspan>tailwind.css</text>
+<text x="740" y="452" class="note"># 样式入口及项目级补充</text>
+<text x="64" y="480" xml:space="preserve"><tspan class="tree">│   ├── </tspan>initializer.ts</text>
+<text x="740" y="480" class="note"># 加载样式、同步明暗主题</text>
+<text x="64" y="508" xml:space="preserve"><tspan class="tree">│   ├── </tspan>lib/utils.ts</text>
+<text x="740" y="508" class="note"># 类名合并，支持项目组件前缀</text>
+<text x="64" y="536" xml:space="preserve"><tspan class="tree">│   ├── </tspan>components/</text>
+<text x="64" y="564" xml:space="preserve"><tspan class="tree">│   │   ├── </tspan>ui/</text>
+<text x="740" y="564" class="note"># 基础组件与 CloudAI 组件源码</text>
+<text x="64" y="592" xml:space="preserve"><tspan class="tree">│   │   └── </tspan>business/</text>
+<text x="740" y="592" class="note"># 业务组合组件</text>
+<text x="64" y="620" xml:space="preserve"><tspan class="tree">│   └── </tspan>pages/</text>
+<text x="740" y="620" class="note"># 业务页面</text>
+<text x="64" y="664" xml:space="preserve"><tspan class="tree">├── </tspan>docs/global-search/</text>
+<text x="64" y="692" xml:space="preserve"><tspan class="tree">│   ├── </tspan>design-spec.md</text>
+<text x="740" y="692" class="note"># 具体需求的交互、状态与验收要求</text>
+<text x="64" y="720" xml:space="preserve"><tspan class="tree">│   └── </tspan>implementation-notes.md</text>
+<text x="740" y="720" class="note"># 实现、联调和验证记录</text>
+<text x="64" y="764" xml:space="preserve"><tspan class="tree">├── </tspan>.eslintrc.js</text>
+<text x="740" y="764" class="note"># 代码规范、组件使用限制</text>
+<text x="64" y="792" xml:space="preserve"><tspan class="tree">├── </tspan>.prettierrc.js</text>
+<text x="740" y="792" class="note"># 格式化及 Tailwind 类名排序</text>
+<text x="64" y="820" xml:space="preserve"><tspan class="tree">├── </tspan>.husky/pre-commit</text>
+<text x="740" y="820" class="note"># 提交前检查</text>
+<text x="64" y="848" xml:space="preserve"><tspan class="tree">└── </tspan>.scripts/applyPrefix.js</text>
+<text x="740" y="848" class="note"># 为组件源码适配项目使用的前缀</text>
+</svg>

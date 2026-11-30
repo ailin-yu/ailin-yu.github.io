@@ -1,0 +1,22 @@
+{
+  "harness": {
+    "items": [
+      {
+        "title": "Catalog 组件",
+        "copy": "组织可调用的组件与 Block"
+      },
+      {
+        "title": "Template Spec",
+        "copy": "定义任务信息与组件组合"
+      },
+      {
+        "title": "渲染规则",
+        "copy": "约束样式、布局与交互"
+      },
+      {
+        "title": "评测调优",
+        "copy": "对照生成效果，回调资产与规则"
+      }
+    ]
+  }
+}

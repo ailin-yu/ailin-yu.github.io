@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { AidbsChallengeIllustration } from '@/components/portfolio/AidbsChallengeIllustration'
+import { CloudaiHarnessIllustrations } from '@/components/portfolio/CloudaiHarnessIllustrations'
 import { useReducedMotion } from 'motion/react'
 import { ProjectCaseLayout } from '@/components/portfolio/ProjectCaseLayout'
 import { ProjectCredits } from '@/components/portfolio/ProjectCredits'
@@ -107,6 +108,7 @@ function ChapterItem({ item, number, nested = false, paragraphConnector }: { ite
         </g>
       </svg>
     </figure>}
+    {item.diagram === 'cloudai-harness' && <CloudaiHarnessIllustrations />}
     {!!item.media?.length && <div className={`project-media-stack${item.columns ? ' project-media-columns' : ''}`}>{item.media.map(media => <CaseFigure key={media.src} media={media} />)}</div>}
     {item.mediaPlaceholder && <div className="project-media-stack"><MediaSlot name={item.mediaPlaceholder} /></div>}
     {item.links && <ProjectLinks links={item.links} />}
@@ -166,6 +168,7 @@ export default function ProjectCasePage({ slug }: { slug: string }) {
             <p className="project-comparison-note-title"><span aria-hidden="true">{String(noteIndex + 1).padStart(2, '0')}</span>{note.title}</p>
             <p>{note.copy}</p>
           </li>)}</ol>}
+          {subsection.diagram === 'cloudai-harness' && <CloudaiHarnessIllustrations />}
           {!!subsection.media?.length && <div className={`project-media-stack${subsection.columns ? ' project-media-columns' : ''}`}>{subsection.media.map(media => <CaseFigure key={media.src} media={media} />)}</div>}
         </section>)}
       </section>)}

@@ -24,7 +24,7 @@ export type CaseHighlight = {
   paragraphs: string[]
   media?: CaseMedia[]
   mediaPlaceholder?: string
-  diagram?: 'design-delivery'
+  diagram?: 'design-delivery' | 'cloudai-harness'
   links?: ProjectCase['links']
   columns?: boolean
   comparisonNotes?: { title: string; copy: string }[]

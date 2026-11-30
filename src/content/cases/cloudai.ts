@@ -17,6 +17,7 @@ export const cloudaiCase: ProjectCase = {
         '再通过 Skill 编排，将这些声明接入从需求到代码的不同环节，让 Agent 按需调用相应的设计规则与资产。这一过程称为 Design I/O。',
       ], media: [
         { src: '/cases/cloudai/design-io.png', alt: 'Design I/O：Agent 从产品需求生成 Design Spec 与代码，在相应环节调用设计规则、组件与模板，并注入 design token', width: 2374, height: 1844, caption: 'Design I/O · 在生成的不同环节提供相应的设计知识。' },
+        { src: '/cases/cloudai/repository-structure-light.svg', darkSrc: '/cases/cloudai/repository-structure-dark.svg', alt: '接入 CloudAI 设计工程的真实仓库示例：AGENTS.md 提供规则与 Skill 路由，.agents/skills 下有设计系统、组件、页面模板、规格生成和设计走查，组件与样式进入业务源码，交互规格与工程校验支持交付', width: 1440, height: 900, caption: '接入 CloudAI 设计工程的代码仓库示例，保留相关目录及其依赖的工程配置。' },
       ], subsections: [
         { id: 'cloudai-agent-components', title: '让 Agent 理解并使用组件', paragraphs: [
           '以预定义的 Agent Components 为例，Component.md 作为总入口，维护组件清单与路由，指向各组件的独立 Markdown 文档。每份文档写明适用场景、设计语义及对应源码，让 Agent 在选择组件时，也能获得相应的设计依据与实现方式。',
@@ -43,19 +44,16 @@ export const cloudaiCase: ProjectCase = {
           ],
         },
         {
+          id: 'cloudai-genui-harness', title: '围绕生成过程建设 Harness', paragraphs: [
+            '我们为 GenUI 建设了一套 Harness，让 Agent 能根据任务组合界面，同时保持布局与交互的一致性。Catalog 组件提供可调用的模块，Template Spec 给出典型任务的信息结构，渲染规则约定组件如何呈现和响应操作。我们通过评测查看生成效果，再据此调整组件、模板和规则。',
+          ], diagram: 'cloudai-harness',
+        },
+        {
           id: 'cloudai-genui-assets', title: '构建 GenUI 设计资产', paragraphs: [
             '社区已有 json-render、A2UI、OpenUI 等 GenUI 开源方案，可结合 shadcn 等组件库生成交互界面。云场景还需要表达业务含义与任务关系：例如在实例诊断中，结论需要有指标和趋势支撑，操作建议需要同时说明影响与确认方式。',
             '这些关系需要进入可复用的设计资产。在通用组件之上扩展云业务组件，将相互关联的信息与操作沉淀为具有业务语义的 Block；再通过 GenUI Template 示范典型信息结构，配合使用规则，指导 Agent 选择与组合组件。',
           ], media: [
             { src: '/cases/cloudai/genui-assets.webp', alt: 'GenUI 共享设计资产：组件注册为 Catalog，包含基础组件、业务组件与 Block，并以 Template 提供任务结构', width: 3200, height: 1644, caption: 'GenUI 设计资产的构成' },
-          ],
-        },
-        {
-          id: 'cloudai-genui-contract', title: '让动态组合遵循设计边界', paragraphs: [
-            'Agent 根据任务决定呈现哪些信息、如何组织层级，并输出结构化的界面描述；客户端将其映射到已定义的组件，由组件实现落实品牌样式、布局约束与交互行为。可用组件与字段由组件目录（Catalog）限定，结构规则负责检查描述是否有效。',
-            '内容可以随任务变化，关键的视觉与交互规则仍由设计资产承接。结构校验不判断业务结论，数据与结果仍来自实际业务执行。',
-          ], media: [
-            { src: '/cases/cloudai/genui-declarative.webp', alt: '声明式生成：Agent 输出组件、层级与数据的结构化 Spec，通过限定组件、字段与操作的 Catalog 渲染界面', width: 2674, height: 1162, caption: '声明式生成 · Agent 组织内容，客户端确定呈现。' },
           ],
         },
       ],
@@ -65,7 +63,7 @@ export const cloudaiCase: ProjectCase = {
         'CloudAI 的设计工程已接入 Data Agent、AIDBS 等项目仓库，支撑 AI Native 的协同工作流。已有资产能够覆盖的需求，团队共享规则完成生成与评审，设计按需参与修改；需要探索新体验的关键场景，设计从需求与原型阶段深入参与，推进到代码交付。这两类协作工作流已被 10+ 项目复用。',
       ], subsections: [
         { id: 'cloudai-business-integration', title: '标准化需求：共享规则，按需介入', paragraphs: [
-          '通过 Agent.md 将 CloudAI 设计工程接入仓库级规则，PD、研发与设计在同一代码仓库中使用 Agent 时，都能调用并遵循同一套设计知识。',
+          '通过 AGENTS.md 将 CloudAI 设计工程接入仓库级规则，PD、研发与设计在同一代码仓库中使用 Agent 时，都能调用并遵循同一套设计知识。',
           '研发据此生成功能界面，设计主要参与代码 CR。需要调整时，再在独立分支中交付修改，经前端 CR 后合并，并将共性问题回补到设计声明与执行契约。',
         ], media: [
           { src: '/cases/cloudai/workflow-standard.png', alt: '标准化需求工作流：研发通过 CloudAI 开发界面，设计参与代码 CR，按需在独立分支修改，并反哺设计声明与执行契约', width: 2926, height: 1000 },
