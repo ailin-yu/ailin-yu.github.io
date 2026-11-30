@@ -7,7 +7,7 @@
 .student-case button { font:inherit; cursor:pointer; }
 .student-shell { width:calc(100% - 64px); max-width:1184px; margin-inline:auto; }
 .student-back { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:var(--type-zh-body-small-size); color:var(--muted-foreground) !important; }
-.student-back:hover { color:var(--link) !important; }
+.student-back:is(:hover,:focus-visible) { color:var(--link) !important; }
 .student-intro { padding-block:12px 24px; }
 .student-meta { color:var(--muted-foreground); font-size:var(--type-zh-body-small-size); line-height:var(--type-zh-body-small-line); }
 .student-intro h1 { margin-block:10px 8px; overflow-wrap:anywhere; }

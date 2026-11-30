@@ -45,7 +45,8 @@
 .research-contribution details { margin-top:24px; padding-block:18px; border-block:1px solid var(--border); font-size:var(--type-zh-body-small-size); }
 .research-contribution summary { cursor:pointer; min-height:44px; }
 .research-contribution details p { margin-top:16px; color:var(--body); overflow-wrap:anywhere; }
-.research-contribution details a { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:16px; color:var(--link); }
+.research-contribution details a { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:16px; color:inherit; }
+.research-contribution details a:is(:hover,:focus-visible) { color:var(--link); }
 .research-related { display:grid; grid-template-columns:1fr 1fr; gap:30px; padding-block:40px 60px; }
 .research-related a { display:grid; grid-template-columns:1fr auto; gap:8px; }
 .research-related span { grid-column:1 / -1; color:var(--muted-foreground); font-size:var(--type-zh-body-small-size); }

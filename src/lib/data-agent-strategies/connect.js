@@ -52,7 +52,7 @@ function mount({stage,svg,read},value){
   read.textContent='rest';
   bag.add(pointer(stage,{move:([x,y])=>{if(x<60||x>340||y<50||y>280)return select(-1);
     select(Math.hypot(x-targets[0][0],y-targets[0][1])<Math.hypot(x-targets[1][0],y-targets[1][1])?0:1);},leave:()=>select(-1)}));
-  bag.add(()=>svg.replaceChildren());return {set:v=>{strength=v;},destroy:bag.dispose};
+  bag.add(()=>svg.replaceChildren());return {select,set:v=>{strength=v;},destroy:bag.dispose};
 }
 
 export { mount };

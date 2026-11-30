@@ -5,7 +5,7 @@
 .figma-home-header { position: sticky; top: 0; z-index: 60; max-width: none; height: 64px; margin-inline: auto; padding-inline: max(24px,calc((100% - 1440px)/2 + 24px)); background: color-mix(in srgb,var(--home-background) 94%,transparent); backdrop-filter: blur(12px); display: flex; justify-content: space-between; align-items: center; font: 400 var(--home-nav-size)/1.15 var(--font-home-latin); letter-spacing: .02em; }
 .figma-home-header a { color: inherit; text-decoration: none; }
 .figma-home-header nav { display: flex; align-items: center; gap: 24px; }
-.figma-home-header nav a:hover { color: var(--link); }
+.figma-home-header nav a:is(:hover,:focus-visible) { color: var(--link); }
 .figma-home-header .theme-toggle { width: 16px; height: 16px; padding: 0; min-width: 0; border: 0; background: transparent; color: inherit; }
 .figma-home-header .theme-toggle svg { width: 16px; height: 16px; }
 .figma-hero { position: relative; max-width: 1440px; aspect-ratio: 1440 / 714; margin-inline: auto; isolation: isolate; }

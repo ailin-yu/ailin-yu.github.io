@@ -1,9 +1,9 @@
 import { HL } from './kernel.js'
-import { mount as taskFlow } from './task-flow.js'
-import { mount as depth } from './depth.js'
+import { mount as steps } from './steps.js'
+import { mount as connect } from './connect.js'
 import { mount as ready } from './ready.js'
 
-const figures = { taskFlow: [taskFlow, 17, null], depth: [depth, 18, [200, 212.765]], ready: [ready, 40, [208.065, 193.73]] }
+const figures = { steps: [steps, 10, null], connect: [connect, 30, [200.64, 201.555]], ready: [ready, 40, [208.065, 193.73]] }
 
 export function mountStrategyFigure(stage, kind) {
   HL.inject(document)

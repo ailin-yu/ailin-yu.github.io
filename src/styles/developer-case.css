@@ -67,5 +67,5 @@
 
 /* These two case bodies are deliberately blank pending original materials. */
 .developer-back { display:inline-flex; align-items:center; gap:8px; font-size:var(--type-zh-body-small-size); color:var(--muted-foreground); min-height:44px; }
-.developer-back:hover { color:var(--link); }
+.developer-back:is(:hover,:focus-visible) { color:var(--link); }
 .developer-blank { min-height:45svh; }

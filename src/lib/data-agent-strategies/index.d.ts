@@ -1,4 +1,4 @@
-export type StrategyKind = 'taskFlow' | 'depth' | 'ready'
+export type StrategyKind = 'steps' | 'connect' | 'ready'
 export interface StrategyHandle {
   point(index: number): void
   destroy(): void

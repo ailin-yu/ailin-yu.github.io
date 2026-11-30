@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import { mountStrategyFigure, type StrategyHandle, type StrategyKind } from '@/lib/data-agent-strategies'
 
 const descriptions: Record<StrategyKind, string> = {
-  taskFlow: '同一分析任务从左到右连接 Input、对话交互和 Output',
-  depth: '按需展开分析结果下方的过程与依据',
+  steps: '选择分析步骤，展开细节并查看该步的对话',
+  connect: '将数据源与业务知识接入同一底座',
   ready: '从托盘中提取开箱即用的分析应用',
 }
 
@@ -25,17 +25,18 @@ export function DataAgentStrategyIllustration({ kind }: { kind: StrategyKind }) 
     aria-label={`${descriptions[kind]}。移动鼠标或按方向键查看，Escape 恢复。`}
     tabIndex={0}
     onFocus={() => {
-      selected.current = kind === 'taskFlow' ? 1 : 0
+      selected.current = kind === 'steps' ? 1 : 0
       handle.current?.point(selected.current)
     }}
     onBlur={() => { selected.current = -1; handle.current?.point(-1) }}
     onKeyDown={event => {
       if (event.key === 'Escape') {
-        selected.current = kind === 'taskFlow' ? 1 : -1; handle.current?.point(-1)
+        selected.current = kind === 'steps' ? 1 : -1; handle.current?.point(-1)
       } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
         event.preventDefault()
         const direction = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1
-        selected.current = (selected.current + direction + 3) % 3
+        const count = kind === 'connect' ? 2 : 3
+        selected.current = (selected.current + direction + count) % count
         handle.current?.point(selected.current)
       }
     }}

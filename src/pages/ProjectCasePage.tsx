@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { AidbsChallengeIllustration } from '@/components/portfolio/AidbsChallengeIllustration'
 import { CloudaiHarnessIllustrations } from '@/components/portfolio/CloudaiHarnessIllustrations'
 import { useReducedMotion } from 'motion/react'
@@ -129,7 +129,10 @@ function ProjectChapter({ chapter }: { chapter: CaseChapter }) {
 
 function ProjectLinks({ links }: { links?: { label: string; href: string }[] }) {
   if (!links?.length) return null
-  return <nav className="project-links" aria-label="项目链接">{links.map(link => <a href={link.href} key={link.href} target={link.href.startsWith('#') ? undefined : '_blank'} rel={link.href.startsWith('#') ? undefined : 'noreferrer'}>{link.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</nav>
+  return <nav className="project-links" aria-label="项目链接">{links.map(link => {
+    const internal = link.href.startsWith('#')
+    return <a className="project-text-link" href={link.href} key={link.href} target={internal ? undefined : '_blank'} rel={internal ? undefined : 'noreferrer'}>{link.label}<span aria-hidden="true">{internal ? '→' : '↗'}</span></a>
+  })}</nav>
 }
 
 export default function ProjectCasePage({ slug }: { slug: string }) {

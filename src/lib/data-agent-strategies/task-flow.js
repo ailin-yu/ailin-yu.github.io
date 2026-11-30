@@ -2,68 +2,75 @@ import { HL } from './kernel.js'
 
 // Each station has its own footing in the same 2:1 projection.
 export function mount({ stage, svg, read }, strength) {
-  const centers = [-40, 0, 40]
-  const deck = 5
-  const camera = HL.Cam(45, .5, 2.24)
-  HL.fit(camera, [[-54,54,0],[54,-54,0],[14,14,0],[-14,-4,44]], 200, 164)
+  const centers = [-45, 0, 45]
+  const deck = 4
+  const camera = HL.Cam(45, .5, 2.08)
+  HL.fit(camera, [[-65,60,0],[65,-60,0],[20,15,0],[-24,-6,38]], 200, 162)
   const project = HL.proj(camera)
   const front = HL.facing(camera)
   const path = (parent, d, tone) => HL.mk('path', { d, class: tone }, parent)
-  const station = offset => (x,y,z) => project(offset+x,-offset+y,z)
-  // Give the objects enough height to balance the stacked illustrations beside them.
-  // Scaling from deck height keeps their feet and the two ground-level links fixed.
-  const objectPlane = offset => (x,y,z) => project(offset+x*1.32,-offset+y*1.32,deck+(z-deck)*1.62)
-  const radius = 14
-  const [outer,inset] = HL.rings(-radius,-radius,radius,radius,2.4,.7)
+  // Equal and opposite ground offsets project to one horizontal baseline.
+  const station = offset => (x,y,z) => project(offset+x,y-offset,z)
+  const halfWidth = 20
+  const halfDepth = 15
+  const [outer,inset] = HL.rings(-halfWidth,-halfDepth,halfWidth,halfDepth,3,1)
   for (const offset of centers) {
     HL.put(HL.solid(svg),HL.prism(station(offset),front,outer,inset,0,deck))
   }
 
-  // Anchor the arrows to the facing corners, leaving space around each arrowhead.
-  const route = t => project(t,-t,deck/2)
+  const route = t => station(t)(0,0,deck/2)
+  // Clear the widest projected corners as well as the visible side faces.
+  const arrowInset = (halfWidth + halfDepth) / 2 + 1.8
   const links = centers.slice(1).map((offset,i)=>{
-    const start = centers[i]+radius+1.4, end = offset-radius-1.4
+    const start = centers[i]+arrowInset
+    const end = offset-arrowInset
     const [x,y] = route(end)
     path(svg,HL.seg(route(start),[x,y]),'nf sil')
-    path(svg,HL.open([[x-8,y-5],[x,y],[x-8,y+5]]),'nf sil')
-    return { start, end, trace:path(svg,'','nf hi') }
+    path(svg,HL.open([[x-6,y-4],[x,y],[x-6,y+4]]),'nf sil')
+    return {start,end,trace:path(svg,'','nf hi')}
   })
 
+  // Lift the silhouettes above the low decks so the row has weight at card size.
+  const objectPlane = offset => {
+    const base = station(offset)
+    return (x,y,z) => base(x,y,deck+(z-deck)*1.7)
+  }
   const drumPlane = objectPlane(centers[0])
   const drums = [0,1,2].map(i=>{
     const shell = HL.solid(svg)
-    const bottom = deck+i*9
-    HL.put(shell,HL.prism(drumPlane,front,HL.circ(10.5,60),HL.circ(10,60),bottom,bottom+9))
+    const bottom = deck+i*11.3
+    HL.put(shell,HL.prism(drumPlane,front,HL.circ(19.5,60),HL.circ(18.8,60),bottom,bottom+10.8))
     return shell
   })
 
   const dialoguePlane = objectPlane(centers[1])
   function bubble(x, y, z, flipped) {
     const group = HL.mk('g',{},svg)
-    const contour = [[-15,-9],[15,-9],[15,7],[7,7],[7,12],[1,7],[-15,7]]
+    const contour = [[-21,-10],[21,-10],[21,8],[9,8],[9,14],[1,8],[-21,8]]
     const ring = HL.fillet(contour,[2,2,2,.7,.45,.45,2],6)
-    const plane = ([u,v],depth=0) => dialoguePlane(x+(flipped ? -u : u),y-depth,z-v)
-    const body = HL.rrect(-15,-9,15,7,2,6)
+    const width = flipped ? 1.28 : 1.14
+    const plane = ([u,v],depth=0) => dialoguePlane(x+(flipped ? -u : u)*width,y-depth,z-v)
+    const body = HL.rrect(-21,-10,21,8,2,6)
     const bodyFace = depth => body.map(p=>plane([p.u,p.v],depth))
     path(group, HL.poly(HL.hull([...bodyFace(0),...bodyFace(3.5)])), 'sil')
     const edge = path(group,HL.poly(ring.map(p=>plane(p))),'sil')
-    path(group, HL.seg(plane([-8,-3]),plane([7,-3]))+HL.seg(plane([-8,0]),plane([2,0])),'nf lo')
+    path(group, HL.seg(plane([-14,-3]),plane([10,-3]))+HL.seg(plane([-14,1]),plane([3,1])),'nf lo')
     return {group,edge}
   }
-  const question = bubble(-6,-2,deck+26,false)
-  const reply = bubble(4,2,deck+12,true)
+  const question = bubble(-5,-6,deck+23,false)
+  const reply = bubble(4,5,deck+14,true)
 
   const report = HL.mk('g',{},svg)
+  // A landscape report rests against the back of the station. Its lower edge sits on the deck.
   const reportPlane = objectPlane(centers[2])
-  const sheet = (u,v,depth=0) => reportPlane(u,3-depth,deck+36-v)
-  const outline = HL.rrect(-15,0,15,36,1.7,7)
+  const sheet = (u,v,depth=0) => reportPlane(u*1.18,5-(30-v)*.35-depth,deck+(30-v)*1.08)
+  const outline = HL.rrect(-21,0,21,30,2,7)
   const corners = depth => outline.map(p=>sheet(p.u,p.v,depth))
-  path(report, HL.poly(HL.hull([...corners(0),...corners(5)])), 'sil')
-  path(report, HL.open([sheet(-14,0,2.5),sheet(14,0,2.5),sheet(15,1,2.5),sheet(15,35,2.5)]), 'nf lo')
+  path(report,HL.poly(HL.hull([...corners(0),...corners(3.5)])),'sil')
   const reportEdge = path(report,HL.poly(corners(0)),'sil')
-  path(report,HL.seg(sheet(-9,5),sheet(7,5))+HL.seg(sheet(-9,8),sheet(0,8)),'nf lo')
-  const bars = [5,9,14].map(()=>path(report,'','nf lo'))
-  const hitCenters = centers.map(offset=>objectPlane(offset)(0,0,deck+15))
+  path(report,HL.seg(sheet(-15,5),sheet(9,5)),'nf lo')
+  const bars = [6,10,15].map(()=>path(report,'','nf lo'))
+  const hitCenters = centers.map(offset=>objectPlane(offset)(0,0,deck+17))
   const names = ['input','dialogue','output']
   const motions = centers.map(()=>HL.tween(0))
   let active = -1, reach = strength, elapsed = 0, lastPose = ''
@@ -89,8 +96,8 @@ export function mount({ stage, svg, read }, strength) {
       reply.edge.classList.toggle('hi',focus===1)
       reportEdge.classList.toggle('hi',focus===2)
       bars.forEach((bar,i)=>{
-        const left = -10+i*7.5, height = [6,10,16][i]+lifts[2]*(i+1)*.08
-        bar.setAttribute('d',HL.poly(HL.rrect(left,29-height,left+5.2,29,.6,5).map(p=>sheet(p.u,p.v))))
+        const left = -15+i*10.5, height = [6,10,15][i]+lifts[2]*(i+1)*.08
+        bar.setAttribute('d',HL.poly(HL.rrect(left,25-height,left+7,25,.6,5).map(p=>sheet(p.u,p.v))))
       })
     }
     return elapsed < duration || motions.some(clock=>!HL.tdone(clock,now))
@@ -111,7 +118,7 @@ export function mount({ stage, svg, read }, strength) {
     move:([x,y])=>{
       const distances = hitCenters.map(([cx,cy])=>Math.hypot(x-cx,y-cy))
       const nearest = Math.min(...distances)
-      select(nearest < 73 ? distances.indexOf(nearest) : -1)
+      select(nearest < 60 ? distances.indexOf(nearest) : -1)
     },
     leave:()=>select(-1),
   }))
