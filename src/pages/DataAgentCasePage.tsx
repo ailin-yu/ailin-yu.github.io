@@ -30,9 +30,9 @@ const humanCards = [
 
 
 const mobileScreens = [
-  { src: 'mobile-home.png', alt: '移动端首页：通过对话或推荐任务开始分析' },
-  { src: 'mobile-plan.png', alt: '移动端计划：查看分析任务的执行计划' },
-  { src: 'mobile-running.png', alt: '移动端运行中：查看分析进展与结果' },
+  { src: 'mobile-home.png?v=45669f3b4bf0', alt: '移动端首页：通过对话或推荐任务开始分析' },
+  { src: 'mobile-plan.png?v=86fccacf8a62', alt: '移动端计划：查看分析任务的执行计划' },
+  { src: 'mobile-running.png?v=fe8bb7303c0d', alt: '移动端运行中：查看分析进展与结果' },
 ]
 
 export default function DataAgentCasePage() {
